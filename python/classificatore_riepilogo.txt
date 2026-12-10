@@ -1,0 +1,69 @@
+=== Classificatore del tipo di vibrazione: 84 esempi da esempi.csv (2026-11-24T15:24:21Z) ===
+ATTENZIONE: ci sono esempi SIMULATI (edificio virtuale C): il modello e' provato su quelli; sui nodi veri va controllato con prove dal vivo.
+Esempi per tipo e per sessione di prove:
+  tipo            virtuale1    virtuale2   totale
+  lavori                 14           10       24
+  scossa                 15           15       30
+  traffico               15           15       30
+
+1. VALIDAZIONE INCROCIATA: 5 parti, ripetuta 5 volte con divisioni diverse. Ogni esempio viene
+   previsto da un modello che non l'ha mai visto; gli esempi dello stesso gruppo stanno sempre nella stessa parte.
+   accuratezza: 100% (+-0%)
+   accuratezza bilanciata: 100% (+-0%)
+   f1 macro: 100% (+-0%)
+   (a caso, con 3 tipi, l'accuratezza bilanciata sarebbe circa 33%)
+
+   Matrice di confusione (prima ripetizione: ogni esempio contato una volta):
+   vero \ previsto    lavori    scossa  traffico   richiamo
+   lavori            24         0         0       100%
+   scossa             0        30         0       100%
+   traffico           0         0        30       100%
+   precisione      100%      100%      100%
+
+2. SICUREZZA MINIMA: sotto questa soglia il programma dice "non riconosciuto".
+   soglia   riconosciuti   giusti tra i riconosciuti
+      40%           100%                       100%
+      50%           100%                       100%
+      60%            98%                       100%   <- in impostazioni.ini
+      70%            95%                       100%
+      80%            93%                       100%
+      90%            86%                       100%
+
+3. UNA SESSIONE TENUTA DA PARTE: si addestra sulle altre e si prova su quella (la prova piu' onesta).
+   sessione virtuale1: 44 esempi, 98% giusti
+   sessione virtuale2: 40 esempi, 98% giusti
+
+4. QUALI NUMERI PESANO DI PIU' (permutazione: quanto peggiora l'accuratezza bilanciata se quel numero si mescola a caso,
+   misurato sugli esempi mai visti; vicino a 0 = da solo non serve. Se due numeri dicono la stessa cosa, mescolarne uno
+   non cambia niente e tutti e due danno 0: per questo accanto c'e' anche il peso dentro il modello, che pero' tende a
+   premiare i numeri con tanti valori diversi)
+   +0.027   f_rms_attivo           RMS stimato senza i 30 s di calma finali (evento intero; peso nel modello 0.141)
+   +0.013   i_quota_lenta          parte della vibrazione nella banda 0,5-3 Hz (prima finestra; peso nel modello 0.073)
+   +0.013   f_quota_molto_veloce   parte nella banda 25-50 Hz (evento intero; peso nel modello 0.092)
+   +0.013   f_quota_lenta          parte della vibrazione nella banda 0,5-3 Hz (evento intero; peso nel modello 0.089)
+   +0.012   i_quota_molto_veloce   parte nella banda 25-50 Hz (prima finestra; peso nel modello 0.089)
+   +0.004   f_quota_veloce         parte nella banda 10-25 Hz (evento intero; peso nel modello 0.030)
+   +0.004   f_rms                  vibrazione media (RMS, m/s2) (evento intero; peso nel modello 0.063)
+   +0.000   i_sopra_soglia_pct     % del tempo sopra la soglia (prima finestra; peso nel modello 0.003)
+   +0.000   i_quota_veloce         parte nella banda 10-25 Hz (prima finestra; peso nel modello 0.018)
+   +0.000   i_quota_media          parte nella banda 3-10 Hz (prima finestra; peso nel modello 0.059)
+   +0.000   i_freq_valida          la frequenza era affidabile (1) o no (0) (prima finestra; peso nel modello 0.000)
+   +0.000   f_picco                scossa piu' forte (m/s2) (evento intero; peso nel modello 0.093)
+   +0.000   f_cresta               picco / RMS: alto = a colpi, basso = continua (evento intero; peso nel modello 0.021)
+   +0.000   i_rms                  vibrazione media (RMS, m/s2) (prima finestra; peso nel modello 0.036)
+   +0.000   i_cresta               picco / RMS: alto = a colpi, basso = continua (prima finestra; peso nel modello 0.001)
+   +0.000   i_picco                scossa piu' forte (m/s2) (prima finestra; peso nel modello 0.082)
+   +0.000   f_quota_media          parte nella banda 3-10 Hz (evento intero; peso nel modello 0.103)
+   +0.000   f_freq_valida          la frequenza era affidabile (1) o no (0) (evento intero; peso nel modello 0.000)
+   +0.000   f_sopra_soglia_pct     % del tempo sopra la soglia (evento intero; peso nel modello 0.002)
+   +0.000   f_durata_s             durata dell'evento (s) (evento intero; peso nel modello 0.005)
+
+5. CONFRONTO CON ALTRI MODELLI (stesse divisioni, accuratezza bilanciata media):
+   sempre il tipo piu' frequente (riferimento)   33% (+-0%)
+   poche soglie (un albero alto 3)               99% (+-1%)
+   un solo albero intero                         99% (+-1%)
+   kNN (3 vicini)                                100% (+-0%)
+   SVM                                           100% (+-0%)
+   Random Forest (il nostro)                     100% (+-0%)
+
+Salvato classificatore.joblib (addestrato su tutti i 84 esempi). Se gemello.py e' acceso, lo usa da subito.

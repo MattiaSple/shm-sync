@@ -1,0 +1,21 @@
+# Password e chiavi vere: mai su GitHub (le copie d'esempio sono impostazioni_esempio.ini e arduino_secrets_esempio.h)
+arduino_secrets.h
+impostazioni.ini
+
+# Ambiente virtuale di Python (si ricrea con requirements.txt)
+.venv/
+__pycache__/
+*.pyc
+
+# I modelli e i dati che ogni computer si rifà da solo (joblib esegue il contenuto del file: si carica solo un modello fatto da noi)
+python/classificatore.joblib
+python/anomalie.joblib
+python/normalita.json
+python/telegram_chat.json
+python/ingv_di_prova.json
+
+# File di sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

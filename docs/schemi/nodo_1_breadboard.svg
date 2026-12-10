@@ -1,0 +1,102 @@
+<svg viewBox="0 0 790 690" width="790" height="690" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><text x="36" y="26" font-size="16" font-weight="700" fill="#1f2328">Nodo 1 · con il DHT22</text>
+  <!-- breadboard -->
+  <rect x="36" y="150" width="696" height="250" rx="6" fill="#F7F6F2" stroke="#B4B2A9" stroke-width="1"/>
+  <rect x="40" y="244" width="688" height="16" fill="#E5E3DC"/>
+  <line x1="44" y1="352" x2="724" y2="352" stroke="#378ADD" stroke-width="1.5"/>
+  <line x1="44" y1="386" x2="724" y2="386" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="738" y="365" font-size="17" font-weight="700" fill="#378ADD">−</text>
+  <text x="738" y="385" font-size="17" font-weight="700" fill="#E24B4A">+</text>
+  <text x="600" y="143" font-size="11" fill="#5F5E5A">Breadboard</text>
+  <g stroke="#9A9890" stroke-width="4">
+    <line x1="58" y1="360" x2="722" y2="360" stroke-dasharray="4 8"/>
+    <line x1="58" y1="378" x2="722" y2="378" stroke-dasharray="4 8"/>
+    <g stroke-dasharray="4 12">
+      <line x1="60" y1="170" x2="60" y2="238"/><line x1="84" y1="170" x2="84" y2="238"/><line x1="108" y1="170" x2="108" y2="238"/><line x1="132" y1="170" x2="132" y2="238"/><line x1="156" y1="170" x2="156" y2="238"/><line x1="180" y1="170" x2="180" y2="238"/><line x1="204" y1="170" x2="204" y2="238"/><line x1="228" y1="170" x2="228" y2="238"/><line x1="252" y1="170" x2="252" y2="238"/><line x1="276" y1="170" x2="276" y2="238"/><line x1="300" y1="170" x2="300" y2="238"/><line x1="324" y1="170" x2="324" y2="238"/><line x1="348" y1="170" x2="348" y2="238"/><line x1="372" y1="170" x2="372" y2="238"/><line x1="396" y1="170" x2="396" y2="238"/><line x1="420" y1="170" x2="420" y2="238"/><line x1="444" y1="170" x2="444" y2="238"/><line x1="468" y1="170" x2="468" y2="238"/><line x1="492" y1="170" x2="492" y2="238"/><line x1="516" y1="170" x2="516" y2="238"/><line x1="540" y1="170" x2="540" y2="238"/><line x1="564" y1="170" x2="564" y2="238"/><line x1="588" y1="170" x2="588" y2="238"/><line x1="612" y1="170" x2="612" y2="238"/><line x1="636" y1="170" x2="636" y2="238"/><line x1="660" y1="170" x2="660" y2="238"/><line x1="684" y1="170" x2="684" y2="238"/><line x1="708" y1="170" x2="708" y2="238"/>
+      <line x1="60" y1="266" x2="60" y2="334"/><line x1="84" y1="266" x2="84" y2="334"/><line x1="108" y1="266" x2="108" y2="334"/><line x1="132" y1="266" x2="132" y2="334"/><line x1="156" y1="266" x2="156" y2="334"/><line x1="180" y1="266" x2="180" y2="334"/><line x1="204" y1="266" x2="204" y2="334"/><line x1="228" y1="266" x2="228" y2="334"/><line x1="252" y1="266" x2="252" y2="334"/><line x1="276" y1="266" x2="276" y2="334"/><line x1="300" y1="266" x2="300" y2="334"/><line x1="324" y1="266" x2="324" y2="334"/><line x1="348" y1="266" x2="348" y2="334"/><line x1="372" y1="266" x2="372" y2="334"/><line x1="396" y1="266" x2="396" y2="334"/><line x1="420" y1="266" x2="420" y2="334"/><line x1="444" y1="266" x2="444" y2="334"/><line x1="468" y1="266" x2="468" y2="334"/><line x1="492" y1="266" x2="492" y2="334"/><line x1="516" y1="266" x2="516" y2="334"/><line x1="540" y1="266" x2="540" y2="334"/><line x1="564" y1="266" x2="564" y2="334"/><line x1="588" y1="266" x2="588" y2="334"/><line x1="612" y1="266" x2="612" y2="334"/><line x1="636" y1="266" x2="636" y2="334"/><line x1="660" y1="266" x2="660" y2="334"/><line x1="684" y1="266" x2="684" y2="334"/><line x1="708" y1="266" x2="708" y2="334"/>
+    </g>
+  </g>
+
+  <!-- MPU-6050 (GY-521) -->
+  <rect x="70" y="178" width="196" height="96" rx="5" fill="#DCE8F7" stroke="#1F4E8C" stroke-width="1.2"/>
+  <text x="168" y="208" font-size="13" font-weight="600" fill="#1F4E8C" text-anchor="middle">MPU-6050 (GY-521)</text>
+  <text x="168" y="225" font-size="10" fill="#1F4E8C" text-anchor="middle">sensore di vibrazione</text>
+  <g font-size="9.5" font-weight="600" fill="#1F4E8C" text-anchor="middle">
+    <text x="84" y="258">VCC</text><text x="108" y="258">GND</text><text x="132" y="258">SCL</text><text x="156" y="258">SDA</text><text x="180" y="258">XDA</text><text x="204" y="258">XCL</text><text x="228" y="258">AD0</text><text x="252" y="258">INT</text>
+  </g>
+  <g fill="#1F4E8C"><circle cx="84" cy="268" r="3"/><circle cx="108" cy="268" r="3"/><circle cx="132" cy="268" r="3"/><circle cx="156" cy="268" r="3"/><circle cx="180" cy="268" r="3"/><circle cx="204" cy="268" r="3"/><circle cx="228" cy="268" r="3"/><circle cx="252" cy="268" r="3"/></g>
+
+  <!-- E220 -->
+  <rect x="408" y="78" width="24" height="18" rx="2" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <rect x="413" y="12" width="14" height="68" rx="4" fill="#444441"/>
+  <text x="438" y="40" font-size="11" fill="#5F5E5A">antenna (sempre avvitata)</text>
+  <rect x="334" y="96" width="172" height="178" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+  <text x="420" y="170" font-size="13" font-weight="600" fill="#0C447C" text-anchor="middle">Modulo LoRa E220</text>
+  <text x="420" y="188" font-size="10" fill="#185FA5" text-anchor="middle">868 MHz</text>
+  <g font-size="9.5" font-weight="600" fill="#0C447C" text-anchor="middle">
+    <text x="348" y="258">M0</text><text x="372" y="258">M1</text><text x="396" y="258">RXD</text><text x="420" y="258">TXD</text><text x="444" y="258">AUX</text><text x="468" y="258">VCC</text><text x="492" y="258">GND</text>
+  </g>
+  <g fill="#0C447C"><circle cx="348" cy="268" r="3"/><circle cx="372" cy="268" r="3"/><circle cx="396" cy="268" r="3"/><circle cx="420" cy="268" r="3"/><circle cx="444" cy="268" r="3"/><circle cx="468" cy="268" r="3"/><circle cx="492" cy="268" r="3"/></g>
+
+  <!-- resistenze -->
+  <g stroke="#888780" stroke-width="1.6"></g>
+  <g fill="#F3E3C3" stroke="#9A7B4F" stroke-width="1"></g>
+  <g font-size="9" font-weight="600" fill="#5A3E1B" text-anchor="middle"></g>
+
+  <!-- DHT22 su schedina --><rect x="594" y="176" width="86" height="84" rx="5" fill="#FFFFFF" stroke="#18a37a" stroke-width="1.4"/><g fill="#e9ecef" stroke="#adb5bd" stroke-width="0.8"><rect x="606" y="186" width="10" height="8" rx="1"/><rect x="606" y="198" width="10" height="8" rx="1"/><rect x="606" y="210" width="10" height="8" rx="1"/><rect x="620" y="186" width="10" height="8" rx="1"/><rect x="620" y="198" width="10" height="8" rx="1"/><rect x="620" y="210" width="10" height="8" rx="1"/><rect x="634" y="186" width="10" height="8" rx="1"/><rect x="634" y="198" width="10" height="8" rx="1"/><rect x="634" y="210" width="10" height="8" rx="1"/><rect x="648" y="186" width="10" height="8" rx="1"/><rect x="648" y="198" width="10" height="8" rx="1"/><rect x="648" y="210" width="10" height="8" rx="1"/><rect x="662" y="186" width="10" height="8" rx="1"/><rect x="662" y="198" width="10" height="8" rx="1"/><rect x="662" y="210" width="10" height="8" rx="1"/></g><text x="637" y="238" font-size="12" font-weight="700" fill="#0f6e56" text-anchor="middle">DHT22</text><g font-size="9.5" font-weight="600" fill="#0f6e56" text-anchor="middle"><text x="612" y="258">+</text><text x="636" y="258">out</text><text x="660" y="258">−</text></g><g fill="#0f6e56"><circle cx="612" cy="268" r="3"/><circle cx="636" cy="268" r="3"/><circle cx="660" cy="268" r="3"/></g>
+  <!-- Arduino UNO R3 -->
+  <rect x="140" y="440" width="500" height="200" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <rect x="112" y="468" width="40" height="44" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <text x="132" y="494" font-size="8.5" fill="#444441" text-anchor="middle">USB-B</text>
+  <rect x="118" y="570" width="30" height="40" rx="3" fill="#5F5E5A"/>
+  <rect x="214" y="448" width="222" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <rect x="440" y="448" width="178" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <rect x="236" y="616" width="178" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <rect x="440" y="616" width="134" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <g fill="#444441">
+    <circle cx="226" cy="456" r="2.3"/><circle cx="248" cy="456" r="2.3"/><circle cx="270" cy="456" r="2.3"/><circle cx="292" cy="456" r="2.3"/><circle cx="314" cy="456" r="2.3"/><circle cx="336" cy="456" r="2.3"/><circle cx="358" cy="456" r="2.3"/><circle cx="380" cy="456" r="2.3"/><circle cx="402" cy="456" r="2.3"/><circle cx="424" cy="456" r="2.3"/>
+    <circle cx="452" cy="456" r="2.3"/><circle cx="474" cy="456" r="2.3"/><circle cx="496" cy="456" r="2.3"/><circle cx="518" cy="456" r="2.3"/><circle cx="540" cy="456" r="2.3"/><circle cx="562" cy="456" r="2.3"/><circle cx="584" cy="456" r="2.3"/><circle cx="606" cy="456" r="2.3"/>
+    <circle cx="248" cy="624" r="2.3"/><circle cx="270" cy="624" r="2.3"/><circle cx="292" cy="624" r="2.3"/><circle cx="314" cy="624" r="2.3"/><circle cx="336" cy="624" r="2.3"/><circle cx="358" cy="624" r="2.3"/><circle cx="380" cy="624" r="2.3"/><circle cx="402" cy="624" r="2.3"/>
+    <circle cx="452" cy="624" r="2.3"/><circle cx="474" cy="624" r="2.3"/><circle cx="496" cy="624" r="2.3"/><circle cx="518" cy="624" r="2.3"/><circle cx="540" cy="624" r="2.3"/><circle cx="562" cy="624" r="2.3"/>
+  </g>
+  <g font-size="8.5" fill="#085041" text-anchor="middle" font-weight="600">
+    <text x="226" y="478">SCL</text><text x="248" y="478">SDA</text><text x="270" y="478" font-weight="400">AREF</text><text x="292" y="478" font-weight="400">GND</text><text x="314" y="478" font-weight="400">13</text><text x="336" y="478" font-weight="400">12</text><text x="358" y="478" font-weight="400">11</text><text x="380" y="478" font-weight="400">10</text><text x="402" y="478">9</text><text x="424" y="478">8</text>
+    <text x="452" y="478" font-weight="400">7</text><text x="474" y="478" font-weight="400">6</text><text x="496" y="478">5</text><text x="518" y="478">4</text><text x="540" y="478" font-weight="400">3</text><text x="562" y="478" font-weight="400">2</text><text x="584" y="478" font-weight="400">1</text><text x="606" y="478" font-weight="400">0</text>
+    <text x="314" y="608" font-weight="400">3,3V</text><text x="336" y="608">5V</text><text x="358" y="608">GND</text><text x="380" y="608" font-weight="400">GND</text><text x="402" y="608" font-weight="400">VIN</text>
+    <text x="452" y="608" font-weight="400">A0</text><text x="474" y="608" font-weight="400">A1</text><text x="496" y="608" font-weight="400">A2</text><text x="518" y="608" font-weight="400">A3</text><text x="540" y="608" font-weight="400">A4</text><text x="562" y="608" font-weight="400">A5</text>
+  </g>
+  <text x="390" y="540" font-size="15" font-weight="600" fill="#085041" text-anchor="middle">Arduino UNO R3 (nodo)</text>
+  <text x="390" y="558" font-size="10.5" fill="#0F6E56" text-anchor="middle">pin digitali in alto, alimentazione in basso</text>
+
+  <!-- fili -->
+  <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M336 624 V664 H20 V378 H60" stroke="#E24B4A"/>
+    <path d="M358 624 V676 H10 V360 H60" stroke="#2C2C2A"/>
+    <path d="M84 332 V344 Q98 361 84 378" stroke="#E24B4A"/>
+    <path d="M108 332 V360" stroke="#2C2C2A"/>
+    <path d="M132 332 V420 H226 V456" stroke="#BA7517"/>
+    <path d="M156 332 V412 H248 V456" stroke="#378ADD"/>
+    <path d="M348 332 V360" stroke="#2C2C2A"/>
+    <path d="M372 332 V360" stroke="#2C2C2A"/>
+    <path d="M396 332 V432 H402 V456" stroke="#EF9F27"/>
+    <path d="M420 332 V436 H424 V456" stroke="#639922"/>
+    <path d="M444 332 V414 H496 V456" stroke="#7F77DD"/>
+    <path d="M468 332 V344 Q482 361 468 378" stroke="#E24B4A"/>
+    <path d="M492 332 V360" stroke="#2C2C2A"/>
+    <path d="M612 332 V344 Q626 361 612 378" stroke="#E24B4A"/><path d="M660 332 V360" stroke="#2C2C2A"/>
+    <path d="M636 332 V426 H518 V456" stroke="#D4537E"/>
+  </g>
+  <g>
+    <circle cx="60" cy="378" r="3.3" fill="#E24B4A"/><circle cx="60" cy="360" r="3.3" fill="#2C2C2A"/>
+    <circle cx="84" cy="332" r="3.3" fill="#E24B4A"/><circle cx="84" cy="378" r="3.3" fill="#E24B4A"/>
+    <circle cx="108" cy="332" r="3.3" fill="#2C2C2A"/><circle cx="108" cy="360" r="3.3" fill="#2C2C2A"/>
+    <circle cx="132" cy="332" r="3.3" fill="#BA7517"/><circle cx="156" cy="332" r="3.3" fill="#378ADD"/>
+    <circle cx="348" cy="332" r="3.3" fill="#2C2C2A"/><circle cx="348" cy="360" r="3.3" fill="#2C2C2A"/>
+    <circle cx="372" cy="332" r="3.3" fill="#2C2C2A"/><circle cx="372" cy="360" r="3.3" fill="#2C2C2A"/>
+    <circle cx="396" cy="332" r="3.3" fill="#EF9F27"/><circle cx="420" cy="332" r="3.3" fill="#639922"/><circle cx="444" cy="332" r="3.3" fill="#7F77DD"/>
+    <circle cx="468" cy="332" r="3.3" fill="#E24B4A"/><circle cx="468" cy="378" r="3.3" fill="#E24B4A"/>
+    <circle cx="492" cy="332" r="3.3" fill="#2C2C2A"/><circle cx="492" cy="360" r="3.3" fill="#2C2C2A"/>
+    
+    <circle cx="612" cy="332" r="3.3" fill="#E24B4A"/><circle cx="612" cy="378" r="3.3" fill="#E24B4A"/><circle cx="660" cy="332" r="3.3" fill="#2C2C2A"/><circle cx="660" cy="360" r="3.3" fill="#2C2C2A"/><circle cx="636" cy="332" r="3.3" fill="#D4537E"/>
+    
+  </g>
+</svg>

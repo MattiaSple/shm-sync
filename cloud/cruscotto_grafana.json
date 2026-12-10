@@ -1,0 +1,745 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_INFLUXDB",
+      "label": "InfluxDB",
+      "description": "Il database del passo S3",
+      "type": "datasource",
+      "pluginId": "influxdb",
+      "pluginName": "InfluxDB"
+    }
+  ],
+  "uid": "shm-sync",
+  "title": "SHM-Sync",
+  "description": "Il cruscotto di SHM-Sync: i gemelli digitali, tre edifici (A e B con i nodi veri sui banchi, C virtuale con nodo_virtuale.py), gateway, eventi, tipo di vibrazione e comandi. Guida, passi S4 e C2.",
+  "tags": [
+    "shm-sync"
+  ],
+  "timezone": "browser",
+  "refresh": "30s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "schemaVersion": 39,
+  "editable": true,
+  "templating": {
+    "list": [
+      {
+        "name": "escludi",
+        "label": "Dati",
+        "description": "Quali edifici mostrare in TUTTI i pannelli: veri = A e B (nodi 1 e 2, sui banchi); simulati = C (nodo 3, nodo_virtuale.py); misti = tutti e tre. Il valore e' il tipo di misura da ESCLUDERE.",
+        "type": "custom",
+        "query": "simulati : false, veri : true, misti : nessuno",
+        "current": {
+          "text": "misti",
+          "value": "nessuno",
+          "selected": true
+        },
+        "options": [
+          {
+            "text": "simulati",
+            "value": "false",
+            "selected": false
+          },
+          {
+            "text": "veri",
+            "value": "true",
+            "selected": false
+          },
+          {
+            "text": "misti",
+            "value": "nessuno",
+            "selected": true
+          }
+        ],
+        "hide": 0,
+        "multi": false,
+        "includeAll": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 9,
+      "type": "table",
+      "title": "I gemelli digitali (adesso)",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Lo stato piu' recente di ogni gemello (shm/gemelli/...). La riga si scrive quando cambia qualcosa e comunque ogni 10 minuti: se 'Aggiornato' e' piu' vecchio di 10 minuti, il programma gemello.py e' fermo.",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT edificio AS \"Edificio\", last_value(salute ORDER BY time) AS \"Salute\", last_value(nodo_online ORDER BY time) AS \"Nodo acceso\", last_value(modo ORDER BY time) AS \"Modo\", last_value(evento_in_corso ORDER BY time) AS \"Evento in corso\", max(time) AS \"Aggiornato\" FROM gemelli WHERE ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND edificio IN ('A', 'B')) OR ('${escludi}' = 'false' AND edificio = 'C')) AND edificio NOT IN ('P1', 'P2') AND time >= now() - INTERVAL '7 days' GROUP BY edificio ORDER BY edificio"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Gateway",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Acceso o spento: lo stato piu' recente (spento = il broker ha pubblicato il testamento).",
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 6,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "1": {
+                  "text": "ACCESO",
+                  "color": "green",
+                  "index": 0
+                },
+                "0": {
+                  "text": "SPENTO",
+                  "color": "red",
+                  "index": 1
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^stato$/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, CASE WHEN online THEN 1 ELSE 0 END AS stato FROM gateway ORDER BY time DESC LIMIT 1",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "table",
+      "title": "I nodi nelle ultime 24 ore",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Quando ha parlato l'ultima volta ogni nodo, quanti messaggi, quanti persi, segnale radio medio.",
+      "gridPos": {
+        "x": 6,
+        "y": 6,
+        "w": 18,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT nodo AS \"Nodo\", max(time) AS \"Ultimo messaggio\", count(*) AS \"Messaggi\", sum(persi) AS \"Persi\", round(avg(rssi_dbm)) AS \"Segnale medio (dBm)\" FROM misure WHERE simulato <> '${escludi}' AND nodo NOT IN ('11', '12') AND time >= now() - INTERVAL '24 hours' GROUP BY nodo ORDER BY nodo",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Vibrazione (RMS)",
+      "description": "Quanto vibra ogni edificio (m/s2).",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "accMS2",
+          "custom": {
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, rms AS \"Edificio A\" FROM misure WHERE nodo = '1' AND simulato <> '${escludi}' AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, rms AS \"Edificio B\" FROM misure WHERE nodo = '2' AND simulato <> '${escludi}' AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, rms AS \"Edificio C\" FROM misure WHERE nodo = '3' AND simulato <> '${escludi}' AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Frequenza propria",
+      "description": "Se cala piano piano a parita' di temperatura, la struttura sta cambiando. Il danno si mostra sull'edificio C (nodo_virtuale.py).",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "hertz",
+          "custom": {
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, freq AS \"Edificio A\" FROM misure WHERE nodo = '1' AND simulato <> '${escludi}' AND freq IS NOT NULL AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, freq AS \"Edificio B\" FROM misure WHERE nodo = '2' AND simulato <> '${escludi}' AND freq IS NOT NULL AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, freq AS \"Edificio C\" FROM misure WHERE nodo = '3' AND simulato <> '${escludi}' AND freq IS NOT NULL AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Temperatura",
+      "description": "Edificio A: DHT22 del nodo 1. Edificio B: sonda DS18B20 del nodo 2. Edificio C: temperatura simulata da nodo_virtuale.py.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "custom": {
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, temp AS \"Edificio A\" FROM misure WHERE nodo = '1' AND simulato <> '${escludi}' AND temp IS NOT NULL AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, temp AS \"Edificio B\" FROM misure WHERE nodo = '2' AND simulato <> '${escludi}' AND temp IS NOT NULL AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, temp AS \"Edificio C\" FROM misure WHERE nodo = '3' AND simulato <> '${escludi}' AND temp IS NOT NULL AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Inclinazione",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Roll e pitch in gradi: cambiano solo se l'edificio si inclina (o il sensore si sposta).",
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "degree",
+          "custom": {
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, roll AS \"A roll\", pitch AS \"A pitch\" FROM misure WHERE nodo = '1' AND simulato <> '${escludi}' AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, roll AS \"B roll\", pitch AS \"B pitch\" FROM misure WHERE nodo = '2' AND simulato <> '${escludi}' AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, roll AS \"C roll\", pitch AS \"C pitch\" FROM misure WHERE nodo = '3' AND simulato <> '${escludi}' AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Eventi",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Inizio e fine di ogni evento, come li manda il nodo. Il tipo di vibrazione riconosciuto dal classificatore e' nella tabella qui sotto.",
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time AS \"Ora\", nodo AS \"Nodo\", tipo AS \"Messaggio\", rms AS \"RMS\", picco AS \"Picco\", freq AS \"Frequenza\", sopra_soglia_pct AS \"% sopra soglia\", durata_s AS \"Durata (s)\" FROM misure WHERE tipo IN ('inizio_evento', 'fine_evento') AND simulato <> '${escludi}' AND nodo NOT IN ('11', '12') AND $__timeFilter(time) ORDER BY time DESC LIMIT 50",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Tipo di vibrazione (classificatore)",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Per ogni evento finito: che tipo di vibrazione era secondo il classificatore (classificatore.py) e con quanta sicurezza. 'non_riconosciuto' = sicurezza troppo bassa: la colonna 'Il piu' probabile' dice comunque cosa sembrava. L'ora e' quella d'inizio dell'evento. Dice che la tabella non esiste finche' non arriva il primo evento classificato.",
+      "gridPos": {
+        "x": 0,
+        "y": 36,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time AS \"Inizio evento\", edificio AS \"Edificio\", tipo AS \"Tipo\", probabile AS \"Il piu' probabile\", round(sicurezza * 100) AS \"Sicurezza (%)\", durata_s AS \"Durata (s)\" FROM classificazioni WHERE ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND edificio IN ('A', 'B')) OR ('${escludi}' = 'false' AND edificio = 'C')) AND edificio NOT IN ('P1', 'P2') AND $__timeFilter(time) ORDER BY time DESC LIMIT 30",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Comandi ai nodi",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Ogni passaggio di ogni comando. Resta vuoto (o dice che la tabella non esiste) finche' non si manda il primo comando.",
+      "gridPos": {
+        "x": 0,
+        "y": 43,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time AS \"Ora\", nodo AS \"Nodo\", cmd AS \"Comando\", minuti AS \"Minuti\", esito AS \"Esito\", tentativi AS \"Tentativi\", id AS \"Id\" FROM esiti WHERE nodo NOT IN ('11', '12') AND ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND nodo IN ('1', '2')) OR ('${escludi}' = 'false' AND nodo = '3')) AND $__timeFilter(time) ORDER BY time DESC LIMIT 30",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Confronto tra edifici e INGV",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Ogni evento: comune se due edifici vibrano entro 5,5 secondi, locale se ne vibra uno solo. Per quelli comuni, la risposta dell'INGV. Dice che la tabella non esiste finche' non arriva il primo evento confrontato.",
+      "gridPos": {
+        "x": 0,
+        "y": 50,
+        "w": 24,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time AS \"Ora\", tipo AS \"Tipo\", edifici AS \"Edifici\", ingv AS \"INGV\", magnitudo AS \"Magnitudo\", distanza_km AS \"Distanza (km)\", luogo AS \"Luogo\" FROM eventi WHERE edifici NOT LIKE '%P1%' AND edifici NOT LIKE '%P2%' AND ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND edifici NOT LIKE '%C%') OR ('${escludi}' = 'false' AND edifici LIKE '%C%')) AND $__timeFilter(time) ORDER BY time DESC LIMIT 30",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Rilevatore di anomalie: stranezza dei «sto bene»",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "La seconda AI (anomalie.py): per ogni messaggio «sto bene» quanto e' diverso dal solito, da 0 a 100. Impara da solo ogni 30 minuti com'e' di solito ogni edificio. Non cambia il voto e non manda allarmi. Dice che la tabella non esiste finche' il rilevatore non ha giudicato la prima misura.",
+      "gridPos": {
+        "x": 0,
+        "y": 57,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "custom": {
+            "showPoints": "auto",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, stranezza AS \"Edificio A\" FROM anomalie WHERE edificio = 'A' AND ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND edificio IN ('A', 'B')) OR ('${escludi}' = 'false' AND edificio = 'C')) AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, stranezza AS \"Edificio B\" FROM anomalie WHERE edificio = 'B' AND ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND edificio IN ('A', 'B')) OR ('${escludi}' = 'false' AND edificio = 'C')) AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time, stranezza AS \"Edificio C\" FROM anomalie WHERE edificio = 'C' AND ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND edificio IN ('A', 'B')) OR ('${escludi}' = 'false' AND edificio = 'C')) AND $__timeFilter(time) ORDER BY time",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "table",
+      "title": "Misure strane (rilevatore di anomalie)",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "${DS_INFLUXDB}"
+      },
+      "description": "Le misure «sto bene» che il rilevatore ha giudicato strane, con il valore piu' lontano dal solito. Un'informazione in piu' per l'ingegnere: gli allarmi restano alle regole.",
+      "gridPos": {
+        "x": 12,
+        "y": 57,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "${DS_INFLUXDB}"
+          },
+          "rawSql": "SELECT time AS \"Ora\", edificio AS \"Edificio\", stranezza AS \"Stranezza\", valore AS \"Il piu' lontano dal solito\" FROM anomalie WHERE strana = true AND ('${escludi}' = 'nessuno' OR ('${escludi}' = 'true' AND edificio IN ('A', 'B')) OR ('${escludi}' = 'false' AND edificio = 'C')) AND edificio NOT IN ('P1', 'P2') AND $__timeFilter(time) ORDER BY time DESC LIMIT 30",
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table"
+        }
+      ]
+    }
+  ]
+}

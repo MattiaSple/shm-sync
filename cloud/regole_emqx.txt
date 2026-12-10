@@ -1,0 +1,153 @@
+SHM-Sync - Le regole di EMQX che salvano i messaggi in InfluxDB (guida, passo S2; contratto C)
+==========================================================================================
+
+Come si usa questo file: aprilo con il Blocco note e copia UN riquadro alla volta, dalla riga dopo
+"COPIA DA QUI" alla riga prima di "FINO A QUI". Nella console di EMQX ogni regola ha due parti:
+  - l'SQL (nella pagina della regola, "SQL Editor")
+  - il corpo (nell'azione, campo "Body")
+Le regole usano tutte lo stesso connettore HTTP Server (passo S2, punto 1).
+Nel connettore: nome scelto da EMQX (c-...), header content-type = text/plain; charset=utf-8,
+header Authorization = Token <chiave emqx-scrive>, Enable TLS acceso.
+Le regole 1, 2 e 4 si fanno in S2; la regola 5 in C2, quando c'e' il programma dei gemelli.
+Il corpo deve restare su UNA sola riga: non andare a capo.
+
+
+====================================================================================
+REGOLA 1 - le misure dei nodi  ->  tabella "misure"
+====================================================================================
+
+--- SQL --- COPIA DA QUI
+SELECT
+  payload.nodo AS nodo,
+  payload.tipo AS tipo,
+  payload.simulato AS simulato,
+  rfc3339_to_unix_ts(payload.ts_evento, 'millisecond') AS ts,
+  payload.seq AS seq,
+  payload.rms AS rms,
+  payload.picco AS picco,
+  payload.roll AS roll,
+  payload.pitch AS pitch,
+  payload.bande.lenta AS b1,
+  payload.bande.media AS b2,
+  payload.bande.veloce AS b3,
+  payload.bande.molto_veloce AS b4,
+  payload.sopra_soglia_pct AS sopra,
+  payload.durata_s AS durata,
+  payload.rssi_dbm AS rssi,
+  payload.persi AS persi,
+  payload.stato.rinforzato AS rinforzato,
+  payload.stato.errore_sensore AS errore,
+  payload.stato.evento_in_corso AS evento,
+  CASE WHEN payload.stato.freq_non_affidabile = true THEN '' ELSE concat(',freq=', str(payload.freq)) END AS campo_freq,
+  CASE WHEN payload.stato.temp_non_valida = true THEN '' ELSE concat(',temp=', str(payload.temp)) END AS campo_temp
+FROM
+  "shm/nodi/+/misure"
+--- FINO A QUI
+
+--- CORPO (una riga) --- COPIA DA QUI
+misure,nodo=${nodo},tipo=${tipo},simulato=${simulato} seq=${seq},rms=${rms},picco=${picco},roll=${roll},pitch=${pitch},banda_lenta=${b1},banda_media=${b2},banda_veloce=${b3},banda_molto_veloce=${b4},sopra_soglia_pct=${sopra},durata_s=${durata},rssi_dbm=${rssi},persi=${persi},rinforzato=${rinforzato},errore_sensore=${errore},evento_in_corso=${evento}${campo_freq}${campo_temp} ${ts}
+--- FINO A QUI
+
+
+====================================================================================
+REGOLA 2 - lo stato del gateway, acceso o sparito (testamento)  ->  tabella "gateway"
+====================================================================================
+Vale per i due messaggi: se il gateway e' acceso scrive tutti i numeri, se e' sparito solo online=false.
+
+--- SQL --- COPIA DA QUI
+SELECT
+  payload.online AS online,
+  CASE WHEN payload.online = true THEN concat(',uptime_s=', str(payload.uptime_s)) ELSE '' END AS c1,
+  CASE WHEN payload.online = true THEN concat(',wifi_rssi_dbm=', str(payload.wifi_rssi_dbm)) ELSE '' END AS c2,
+  CASE WHEN payload.online = true THEN concat(',pacchetti_ricevuti=', str(payload.pacchetti_ricevuti)) ELSE '' END AS c3,
+  CASE WHEN payload.online = true THEN concat(',pacchetti_scartati=', str(payload.pacchetti_scartati)) ELSE '' END AS c4,
+  CASE WHEN payload.online = true THEN concat(',in_coda=', str(payload.in_coda)) ELSE '' END AS c5,
+  CASE WHEN payload.online = true THEN concat(',comandi_in_attesa=', str(payload.comandi_in_attesa)) ELSE '' END AS c6
+FROM
+  "shm/gateway/stato"
+--- FINO A QUI
+
+--- CORPO (una riga) --- COPIA DA QUI
+gateway online=${online}${c1}${c2}${c3}${c4}${c5}${c6}
+--- FINO A QUI
+
+
+====================================================================================
+REGOLA 4 - com'e' andato un comando  ->  tabella "esiti"
+====================================================================================
+
+--- SQL --- COPIA DA QUI
+SELECT
+  payload.nodo AS nodo,
+  payload.cmd AS cmd,
+  payload.esito AS esito,
+  payload.minuti AS minuti,
+  payload.numero AS numero,
+  payload.tentativi AS tentativi,
+  payload.id AS id
+FROM
+  "shm/esiti/+"
+--- FINO A QUI
+
+--- CORPO (una riga) --- COPIA DA QUI
+esiti,nodo=${nodo},cmd=${cmd},esito=${esito} minuti=${minuti},numero=${numero},tentativi=${tentativi},id="${id}"
+--- FINO A QUI
+
+
+====================================================================================
+REGOLA 5 - quello che scrivono i programmi Python  ->  tabelle "gemelli" ed "eventi"
+====================================================================================
+Python prepara la riga gia' pronta nel formato di InfluxDB e la pubblica su shm/analisi/registra; la regola la passa
+cosi' com'e'. Una regola sola per tutte le tabelle di Python: il piano gratuito non ne ammette altre, e Python resta
+con la sola chiave di lettura.
+
+--- SQL --- COPIA DA QUI
+SELECT
+  payload.riga AS riga
+FROM
+  "shm/analisi/registra"
+--- FINO A QUI
+
+--- CORPO (una riga) --- COPIA DA QUI
+${riga}
+--- FINO A QUI
+
+
+====================================================================================
+MESSAGGI DI PROVA (per il pulsante "Try It Out" / "SQL Test" della regola)
+====================================================================================
+Ogni messaggio e' UNA sola riga: copialo da qui con "A capo automatico" spento (Visualizza),
+non dal PDF. Nel Payload, a sinistra, deve esserci solo il numero 1.
+
+--- REGOLA 1 ---
+Argomento: shm/nodi/1/misure
+{"v":1,"tipo":"periodico","nodo":1,"seq":5,"ts_evento":"2026-11-02T10:00:00.0Z","ts_ricezione":"2026-11-02T10:00:01.0Z","rms":0.004,"picco":0.012,"freq":null,"roll":0.5,"pitch":-0.3,"temp":21.4,"bande":{"lenta":0.001,"media":0.002,"veloce":0.001,"molto_veloce":0.000},"sopra_soglia_pct":0,"durata_s":0,"stato":{"freq_non_affidabile":true,"errore_sensore":false,"temp_non_valida":false,"evento_in_corso":false,"rinforzato":false},"rssi_dbm":-42,"persi":0,"simulato":false}
+
+Risultato atteso: campo_freq vuoto, campo_temp = ",temp=21.4", ts = 1793613600000.
+
+--- REGOLA 2 (due prove) ---
+Argomento: shm/gateway/stato
+
+Prova 1, gateway acceso:
+{"online":true,"ora":"2026-11-03T15:43:00Z","uptime_s":3600,"wifi_rssi_dbm":-58,"pacchetti_ricevuti":120,"pacchetti_scartati":2,"in_coda":0,"comandi_in_attesa":0}
+
+Risultato atteso: online = true, c1 = ",uptime_s=3600", c2 = ",wifi_rssi_dbm=-58", c3 = ",pacchetti_ricevuti=120",
+c4 = ",pacchetti_scartati=2", c5 = ",in_coda=0", c6 = ",comandi_in_attesa=0".
+
+Prova 2, gateway sparito:
+{"online":false}
+
+Risultato atteso: online = false, e da c1 a c6 tutti vuoti.
+
+--- REGOLA 4 ---
+Argomento: shm/esiti/1
+{"id":"prova1","nodo":1,"cmd":"rinforzato","minuti":10,"numero":3,"esito":"consegnato","tentativi":1,"ora":"2026-11-03T11:40:12.3Z"}
+
+Risultato atteso: nodo = 1, cmd = "rinforzato", esito = "consegnato", minuti = 10, numero = 3,
+tentativi = 1, id = "prova1".
+
+--- REGOLA 5 ---
+Argomento: shm/analisi/registra
+{"riga":"gemelli,edificio=A,dati=misti salute=\"sano\",nodo_online=true,modo=\"normale\",evento_in_corso=false"}
+
+Risultato atteso: riga = la stessa riga di testo, con le virgolette intorno a sano e a normale.

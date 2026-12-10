@@ -1,0 +1,13 @@
+# SHM-Sync - le librerie dei programmi Python (vedi docs/GUIDA.md)
+# Si installano nell'ambiente virtuale .venv di questa cartella, non nel Python del computer:
+#   py -3.11 -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements.txt
+# Le versioni sono quelle provate il 03/11/2026: con "==" tutti e due i PC hanno le stesse.
+# (Le librerie che queste si portano dietro, come scipy e pyarrow, pip le installa da solo.)
+
+paho-mqtt==2.1.0             # parlare con il broker EMQX (come il laboratorio 07); gemello.py usa le funzioni della versione 2
+influxdb3-python==0.21.0     # leggere lo storico dal database InfluxDB (domande in SQL)
+numpy==2.4.6                 # calcoli sui numeri: mediane, fotografia da sano (C3), classificatore (C4)
+pandas==3.1.0                # serve alla libreria di InfluxDB (la importa lei): i nostri programmi non la usano direttamente
+scikit-learn==1.9.1          # regressione robusta (C3) e classificatore Random Forest (C4); porta con se' joblib, che salva il modello
+requests==2.34.2             # chiamare un indirizzo web: i terremoti dell'INGV (C5) e gli avvisi su Telegram (C6)

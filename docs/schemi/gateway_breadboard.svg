@@ -1,0 +1,62 @@
+<svg viewBox="0 0 680 560" width="680" height="560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
+  <rect x="60" y="60" width="580" height="240" rx="6" fill="#F7F6F2" stroke="#B4B2A9" stroke-width="1"/>
+  <rect x="64" y="148" width="572" height="16" fill="#E5E3DC"/>
+  <line x1="68" y1="250" x2="628" y2="250" stroke="#378ADD" stroke-width="1.5"/>
+  <line x1="68" y1="286" x2="628" y2="286" stroke="#E24B4A" stroke-width="1.5"/>
+  <text x="648" y="263" font-size="15" font-weight="700" fill="#378ADD">−</text>
+  <text x="648" y="283" font-size="15" font-weight="700" fill="#E24B4A">+</text>
+  <g stroke="#9A9890" stroke-width="4">
+    <line x1="72" y1="258" x2="628" y2="258" stroke-dasharray="3 11"/>
+    <line x1="72" y1="278" x2="628" y2="278" stroke-dasharray="3 11"/>
+    <g stroke-dasharray="3 12">
+      <line x1="80" y1="78" x2="80" y2="142"/><line x1="108" y1="78" x2="108" y2="142"/><line x1="136" y1="78" x2="136" y2="142"/><line x1="164" y1="78" x2="164" y2="142"/><line x1="192" y1="78" x2="192" y2="142"/><line x1="220" y1="78" x2="220" y2="142"/><line x1="248" y1="78" x2="248" y2="142"/><line x1="472" y1="78" x2="472" y2="142"/><line x1="500" y1="78" x2="500" y2="142"/><line x1="528" y1="78" x2="528" y2="142"/><line x1="556" y1="78" x2="556" y2="142"/><line x1="584" y1="78" x2="584" y2="142"/><line x1="612" y1="78" x2="612" y2="142"/>
+      <line x1="80" y1="170" x2="80" y2="234"/><line x1="108" y1="170" x2="108" y2="234"/><line x1="136" y1="170" x2="136" y2="234"/><line x1="164" y1="170" x2="164" y2="234"/><line x1="192" y1="170" x2="192" y2="234"/><line x1="220" y1="170" x2="220" y2="234"/><line x1="248" y1="170" x2="248" y2="234"/><line x1="276" y1="170" x2="276" y2="234"/><line x1="304" y1="170" x2="304" y2="234"/><line x1="332" y1="170" x2="332" y2="234"/><line x1="360" y1="170" x2="360" y2="234"/><line x1="388" y1="170" x2="388" y2="234"/><line x1="416" y1="170" x2="416" y2="234"/><line x1="444" y1="170" x2="444" y2="234"/><line x1="472" y1="170" x2="472" y2="234"/><line x1="500" y1="170" x2="500" y2="234"/><line x1="528" y1="170" x2="528" y2="234"/><line x1="556" y1="170" x2="556" y2="234"/><line x1="584" y1="170" x2="584" y2="234"/><line x1="612" y1="170" x2="612" y2="234"/>
+    </g>
+  </g>
+  <text x="70" y="52" font-size="11" fill="#5F5E5A">Breadboard</text>
+  <rect x="354" y="4" width="12" height="24" rx="3" fill="#444441"/>
+  <rect x="349" y="26" width="22" height="16" rx="2" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <text x="380" y="20" font-size="11" fill="#5F5E5A">Antenna SMA</text>
+  <rect x="262" y="40" width="196" height="140" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+  <text x="360" y="86" font-size="14" font-weight="600" fill="#0C447C" text-anchor="middle">Modulo LoRa E220</text>
+  <text x="360" y="106" font-size="11" fill="#185FA5" text-anchor="middle">868 MHz</text>
+  <g font-size="11" fill="#0C447C" text-anchor="middle" font-weight="600">
+    <text x="276" y="158">M0</text><text x="304" y="158">M1</text><text x="332" y="158">RXD</text><text x="360" y="158">TXD</text><text x="388" y="158">AUX</text><text x="416" y="158">VCC</text><text x="444" y="158">GND</text>
+  </g>
+  <g fill="#0C447C"><circle cx="276" cy="172" r="3"/><circle cx="304" cy="172" r="3"/><circle cx="332" cy="172" r="3"/><circle cx="360" cy="172" r="3"/><circle cx="388" cy="172" r="3"/><circle cx="416" cy="172" r="3"/><circle cx="444" cy="172" r="3"/></g>
+  <rect x="50" y="340" width="410" height="180" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+  <g font-size="11" fill="#085041" text-anchor="middle" font-weight="600">
+    <text x="268" y="380">7</text><text x="292" y="380">6</text><text x="388" y="380">2</text><text x="412" y="380">1</text><text x="436" y="380">0</text>
+    <text x="412" y="395" font-weight="400">TX</text><text x="436" y="395" font-weight="400">RX</text>
+    <text x="212" y="494">5V</text><text x="238" y="494">GND</text>
+  </g>
+  <text x="255" y="445" font-size="14" font-weight="600" fill="#085041" text-anchor="middle">Arduino UNO R4 WiFi</text>
+  <text x="255" y="463" font-size="11" fill="#0F6E56" text-anchor="middle">pin digitali in alto, alimentazione in basso</text>
+  <rect x="32" y="400" width="30" height="30" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <text x="47" y="419" font-size="8" fill="#444441" text-anchor="middle">USB-C</text>
+  <rect x="80" y="348" width="168" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <rect x="256" y="348" width="192" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <rect x="128" y="500" width="168" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <rect x="304" y="500" width="144" height="16" rx="3" fill="#D3D1C7" stroke="#888780" stroke-width="0.8"/>
+  <g fill="#444441">
+    <circle cx="92" cy="356" r="2.2"/><circle cx="116" cy="356" r="2.2"/><circle cx="140" cy="356" r="2.2"/><circle cx="164" cy="356" r="2.2"/><circle cx="188" cy="356" r="2.2"/><circle cx="212" cy="356" r="2.2"/><circle cx="236" cy="356" r="2.2"/>
+    <circle cx="268" cy="356" r="2.2"/><circle cx="292" cy="356" r="2.2"/><circle cx="316" cy="356" r="2.2"/><circle cx="340" cy="356" r="2.2"/><circle cx="364" cy="356" r="2.2"/><circle cx="388" cy="356" r="2.2"/><circle cx="412" cy="356" r="2.2"/><circle cx="436" cy="356" r="2.2"/>
+    <circle cx="140" cy="508" r="2.2"/><circle cx="164" cy="508" r="2.2"/><circle cx="188" cy="508" r="2.2"/><circle cx="212" cy="508" r="2.2"/><circle cx="236" cy="508" r="2.2"/><circle cx="260" cy="508" r="2.2"/><circle cx="284" cy="508" r="2.2"/>
+    <circle cx="316" cy="508" r="2.2"/><circle cx="340" cy="508" r="2.2"/><circle cx="364" cy="508" r="2.2"/><circle cx="388" cy="508" r="2.2"/><circle cx="412" cy="508" r="2.2"/><circle cx="436" cy="508" r="2.2"/>
+  </g>
+  <g fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M276 220 V318 H268 V356" stroke="#378ADD"/>
+    <path d="M304 220 V326 H292 V356" stroke="#D4537E"/>
+    <path d="M332 220 V334 H412 V356" stroke="#EF9F27"/>
+    <path d="M360 220 V318 H436 V356" stroke="#639922"/>
+    <path d="M388 220 V356" stroke="#7F77DD"/>
+    <path d="M416 220 Q430 250 416 278" stroke="#E24B4A"/>
+    <path d="M444 220 V258" stroke="#2C2C2A"/>
+    <path d="M212 508 V540 H30 V278 H72" stroke="#E24B4A"/>
+    <path d="M236 508 V550 H20 V258 H72" stroke="#2C2C2A"/>
+  </g>
+  <g>
+    <circle cx="276" cy="220" r="3.2" fill="#378ADD"/><circle cx="304" cy="220" r="3.2" fill="#D4537E"/><circle cx="332" cy="220" r="3.2" fill="#EF9F27"/><circle cx="360" cy="220" r="3.2" fill="#639922"/><circle cx="388" cy="220" r="3.2" fill="#7F77DD"/><circle cx="416" cy="220" r="3.2" fill="#E24B4A"/><circle cx="444" cy="220" r="3.2" fill="#2C2C2A"/>
+    <circle cx="416" cy="278" r="3.2" fill="#E24B4A"/><circle cx="444" cy="258" r="3.2" fill="#2C2C2A"/><circle cx="72" cy="278" r="3.2" fill="#E24B4A"/><circle cx="72" cy="258" r="3.2" fill="#2C2C2A"/>
+  </g>
+</svg>
